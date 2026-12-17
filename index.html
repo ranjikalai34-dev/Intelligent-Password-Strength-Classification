@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Intelligent Password Strength Classification</h1>
+    <p class="sub">Machine Learning Demo using Random Forest and Logistic Regression</p>
+    <label for="password">Enter a sample password</label>
+    <div class="input-row">
+      <input id="password" type="password" placeholder="Type a test password" autocomplete="off">
+      <button type="button" id="toggle">Show</button>
+    </div>
+    <button class="check" id="check">Check Strength</button>
+    <p id="message" aria-live="polite"></p>
+    <section id="results" hidden>
+      <h2>Classification Result</h2>
+      <p>Random Forest: <strong id="rf"></strong></p>
+      <p>Logistic Regression: <strong id="lr"></strong></p>
+    </section>
+    <p class="note">Privacy: This demo does not save passwords. Use only made-up test passwords, never your real account password.</p>
+  </main>
+  <script>
+    const password = document.getElementById("password");
+    const message = document.getElementById("message");
+    const results = document.getElementById("results");
+
+    document.getElementById("toggle").addEventListener("click", () => {
+      password.type = password.type === "password" ? "text" : "password";
+      document.getElementById("toggle").textContent =
+        password.type === "password" ? "Show" : "Hide";
+    });
+
+    document.getElementById("check").addEventListener("click", async () => {
+      if (!password.value) {
+        message.textContent = "Please enter a sample password.";
+        results.hidden = true;
+        return;
+      }
+      message.textContent = "Checking...";
+      try {
+        const response = await fetch("/classify", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({password: password.value})
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not classify.");
+        document.getElementById("rf").textContent = data.random_forest;
+        document.getElementById("lr").textContent = data.logistic_regression;
+        results.hidden = false;
+        message.textContent = "Completed!";
+      } catch (error) {
+        message.textContent = error.message;
+        results.hidden = true;
+      }
+    });
+  </script>
+</body>
+</html>

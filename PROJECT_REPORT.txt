@@ -1,0 +1,40 @@
+TITLE
+Intelligent Password Strength Classification Using Machine Learning
+
+ABSTRACT
+This project demonstrates password strength classification using two machine learning
+algorithms: Random Forest and Logistic Regression. The user enters a sample password
+through an HTML interface. The application extracts basic features such as length,
+lowercase letters, uppercase letters, digits, special characters and unique characters.
+The trained models classify the sample as Weak, Medium or Strong and display both
+model results. The project is an educational prototype and uses a small synthetic dataset.
+
+OBJECTIVES
+1. To understand basic password-strength features.
+2. To apply Random Forest and Logistic Regression.
+3. To build a simple HTML-based user interface.
+4. To compare the outputs of two classification models.
+
+SOFTWARE REQUIREMENTS
+Python, Flask, scikit-learn, HTML, CSS, JavaScript and a web browser.
+
+METHODOLOGY
+1. Prepare a small synthetic dataset with three labels.
+2. Extract numerical features from each sample.
+3. Train a Random Forest classifier.
+4. Train a Logistic Regression classifier.
+5. Accept a test password from the web page.
+6. Predict and display the classification from both models.
+
+ALGORITHMS
+Random Forest: Combines predictions from multiple decision trees.
+Logistic Regression: Uses a learned mathematical decision boundary for classification.
+
+RESULT
+The prototype accepts a sample password and displays the Weak, Medium or Strong
+classification from both trained models.
+
+LIMITATIONS
+The dataset is small and synthetic. Results are for demonstration only and should not
+be treated as a reliable security assessment. Real password safety also depends on
+uniqueness, length, breach exposure and secure storage practices.
